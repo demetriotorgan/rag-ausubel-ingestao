@@ -1,0 +1,28 @@
+{
+  "name": "rag-ausubel-ingestao",
+  "version": "0.1.0",
+  "description": "Projeto de geração de chunks e embeddings com banco vetorial Neo4j",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@xenova/transformers": "^2.17.2",
+    "dotenv": "^18.0.10",
+    "neo4j-driver": "^6.3.2",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}
