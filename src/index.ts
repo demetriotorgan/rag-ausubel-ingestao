@@ -1,0 +1,1 @@
+console.log('RAG Ausubel — ingestão: fundação TypeScript pronta.');
