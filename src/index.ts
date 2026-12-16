@@ -1,3 +1,5 @@
+//Iniciar Neo4j: http://localhost:7474/browser/
+
 import { loadConfig } from './infrastructure/config/env.js';
 import { logger } from './shared/logger.js';
 
