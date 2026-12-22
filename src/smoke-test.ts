@@ -2,13 +2,11 @@ import neo4j, { type Driver } from 'neo4j-driver';
 import { loadConfig } from './infrastructure/config/env.js'
 import { createNeo4jDriver } from './infrastructure/neo4j/neo4j-client.js';
 import { logger } from './shared/logger.js'
+import { errorType } from './shared/errors.js';
 
 const CYPHER = 'RETURN 1 AS valor';
 const VALOR_ESPERADO = 1;
 
-function errorType(error: unknown): string {
-    return error instanceof Error ? error.name : 'erro desconhecido';
-}
 
 async function runSmokeTest(): Promise<void> {
     let driver: Driver | undefined;
@@ -50,7 +48,7 @@ async function runSmokeTest(): Promise<void> {
             } catch (error) {
                 succeeded = false;
                 process.exitCode = 1;
-                logger.error(`Falha ao fehcar sessão (${errorType(error)})`);
+                logger.error(`Falha ao fechar sessão (${errorType(error)})`);
             }
         }
         if (driver) {
@@ -59,7 +57,7 @@ async function runSmokeTest(): Promise<void> {
             } catch (error) {
                 succeeded = false;
                 process.exitCode = 1;
-                logger.error(`Faha ao fechar o driver (${errorType(error)})`);
+                logger.error(`Falha ao fechar o driver (${errorType(error)})`);
             }
         }
     }

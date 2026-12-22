@@ -5,4 +5,8 @@ export class AppError extends Error {
   }
 }
 
-export class ConfigError extends AppError {}
+export class ConfigError extends AppError {};
+
+export function errorType(error: unknown): string {
+    return error instanceof Error ? error.name : 'erro desconhecido';
+};
