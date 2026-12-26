@@ -10,3 +10,5 @@ export class ConfigError extends AppError {};
 export function errorType(error: unknown): string {
     return error instanceof Error ? error.name : 'erro desconhecido';
 };
+
+export class PdfExtractionError extends AppError {};
