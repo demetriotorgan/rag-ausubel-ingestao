@@ -18,21 +18,30 @@
 
 ## Fase 1 — Extração do PDF por página
 
-**Estado:** preparada em 2026-12-22 e validada contra os arquivos de extração e limpeza do projeto base; retomada em 2026-12-25.
+**Estado:** preparada em 2026-12-22 e validada contra os arquivos de extração e limpeza do projeto base; retomada em 2026-12-25, com o kickoff fechado e a Onda 1.1 encerrada no mesmo dia.
 
-Antes de qualquer código, seis decisões em aberto, uma por vez:
+As seis decisões do kickoff, fechadas em 2026-12-25, uma por vez, antes de qualquer código:
 
-1. Forma do documento extraído: campos guardados e campos derivados.
-2. Assinatura da porta de extração: caminho do arquivo ou bytes já lidos.
-3. Erro próprio de extração e o que ele cobre.
-4. Casa de cada arquivo: domínio, aplicação, infraestrutura e CLI.
-5. PDF de prova e conferência do relatório contra o projeto base.
-6. Congelar nesta fase o algoritmo de junção de itens do projeto base, mudando só a arquitetura ao redor — recomendação da validação, porque as regras de limpeza da Fase 2 foram escritas sobre esse texto.
+1. Documento extraído guarda nome do arquivo de origem, total de páginas e páginas com número e texto; contagem de caracteres é derivada.
+2. A porta recebe bytes já lidos e nome de origem, sem conhecer caminho nem disco — serve à CLI de hoje e à futura UI de envio.
+3. Erro próprio único de extração no módulo compartilhado de erros; arquivo ausente fica na borda e PDF sem texto não é erro.
+4. Arquivos em camadas: domínio, aplicação, infraestrutura, comandos e compartilhado.
+5. Capítulo 1 como PDF de prova, fora do Git; referência do projeto base: 17 páginas e 54.867 caracteres de texto.
+6. Algoritmo de junção do projeto base congelado nesta fase; melhoria depois, com regressão própria.
 
 ### Registro de retomada — 2026-12-25
 
 - **Objetivo:** criar a pasta `doc/` no repositório com inventário e este diário, antes de iniciar as decisões da Fase 1.
 - **O que foi feito:** inventário levantado a partir da `main` no commit `8865702` e diário aberto com o histórico da Fase 0 e o ponto de retomada.
 - **Teste:** conferência da árvore e dos arquivos no GitHub; nenhum código alterado.
-- **Commit:** o commit que criou a pasta `doc/` com inventário e diário; conferir no histórico do repositório.
+- **Commit:** `82e7947`, conferido no GitHub.
 - **Próximo passo:** decisão 1, a forma do documento extraído.
+
+### Onda 1.1 — Porta e DTO de extração — fechada em 2026-12-25
+
+- **Objetivo:** fechar o contrato da extração antes de qualquer biblioteca: documento, porta e erro, nas camadas decididas.
+- **O que foi feito:** `ExtractedPage` e `ExtractedDocument` somente leitura no domínio; `PdfExtractionInput` e `PdfExtractorPort` na aplicação, com o método `extract` devolvendo promessa do documento; `PdfExtractionError` no módulo compartilhado de erros. O capítulo 1 de prova ficou fora do Git, na pasta de dados ignorada.
+- **Decisões aplicadas:** as seis do kickoff, registradas acima.
+- **Teste:** verificação de tipos verde; domínio e aplicação sem conhecer a biblioteca de PDF.
+- **Commit conferido no GitHub:** `26b2d76`, só os três arquivos, sem corpus.
+- **Próximo passo:** Onda 1.2, adaptador na infraestrutura, conferindo antes a API da versão instalada da biblioteca.
