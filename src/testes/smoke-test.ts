@@ -1,8 +1,8 @@
 import neo4j, { type Driver } from 'neo4j-driver';
-import { loadConfig } from './infrastructure/config/env.js'
-import { createNeo4jDriver } from './infrastructure/neo4j/neo4j-client.js';
-import { logger } from './shared/logger.js'
-import { errorType } from './shared/errors.js';
+import { loadConfig } from '../infrastructure/config/env.js'; 
+import { createNeo4jDriver } from '../infrastructure/neo4j/neo4j-client.js'; 
+import { logger } from '../shared/logger.js'; 
+import { errorType } from '../shared/errors.js'; 
 
 const CYPHER = 'RETURN 1 AS valor';
 const VALOR_ESPERADO = 1;
