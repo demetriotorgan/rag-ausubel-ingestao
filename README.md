@@ -8,7 +8,9 @@ Este projeto não responde perguntas. Recuperação aumentada e API pertencem ao
 
 Fase 0 — preparação do ambiente de desenvolvimento concluída: repositório seguro, fundação TypeScript, configuração validada, Neo4j local e smoke test da fundação provados.
 
-Próxima fase: Fase 1 — extração do PDF.
+Fase 1 — extração do PDF por página concluída: contrato em camadas, adaptador PDF.js atrás da porta, CLI de extração e smoke test de extração provados contra o capítulo de referência.
+
+Próxima fase: Fase 2 — limpeza e normalização do texto.
 
 ## Pré-requisitos
 
@@ -81,6 +83,13 @@ Resultado esperado do smoke test:
 
 O smoke test carrega a configuração validada, conecta no Neo4j, roda uma consulta mínima no database configurado, confere o retorno e fecha sessão e driver. Em caso de falha, sai com código 1 e registra só o tipo do erro, sem imprimir segredo.
 
+## Extração de PDF
+
+Coloque o PDF fora do Git, na pasta `data/` ignorada, e rode:
+
+```bash
+npm run extract -- data/capitulo-01.pdf
+
 ## Scripts
 
 | Script | O que faz |
@@ -90,19 +99,25 @@ O smoke test carrega a configuração validada, conecta no Neo4j, roda uma consu
 | `npm run typecheck` | Verifica os tipos sem gerar arquivos |
 | `npm run build` | Compila o TypeScript para `dist/` |
 | `npm start` | Executa a versão compilada; rode `npm run build` antes |
+| `npm run extract -- <caminho>` | Extrai o PDF e imprime o relatório por página |
+| `npm run smoke:extract` | Prova a extração contra o capítulo de referência |
 
 ## Estrutura atual
 
 ```text
 src/
   index.ts                         entrada do projeto
-  smoke-test.ts                    verificação da fundação
+  domain/                          documento extraído
+  application/ports/               porta de extração
+  commands/extract-pdf.ts          CLI de extração
   infrastructure/
     config/env.ts                  configuração validada por ambiente
     neo4j/neo4j-client.ts          criação do driver do Neo4j
+    pdf/pdfjs-extractor.ts         adaptador da biblioteca de PDF
   shared/
     errors.ts                      erros da aplicação e apresentação segura de erro
     logger.ts                      logger com timestamp e níveis
+  testes/                          smoke tests da fundação e da extração
 docker-compose.yml                 Neo4j local seguro
 ```
 
