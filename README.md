@@ -6,9 +6,9 @@ Este projeto não responde perguntas. Recuperação aumentada e API pertencem ao
 
 ## Estado
 
-Fase 0 — preparação do ambiente de desenvolvimento concluída: repositório seguro, fundação TypeScript, configuração validada, Neo4j local e smoke test da fundação provados.
+Fase 0 — preparação do ambiente de desenvolvimento concluída: repositório seguro, fundação TypeScript, configuração validada, Neo4j local e smoke test da fundação provados. **Concluída.**
 
-Fase 1 — extração do PDF por página concluída: contrato em camadas, adaptador PDF.js atrás da porta, CLI de extração e smoke test de extração provados contra o capítulo de referência.
+Fase 1 — extração do PDF por página concluída: contrato em camadas, adaptador PDF.js atrás da porta, CLI de extração e smoke test de extração provados contra o capítulo de referência. **Concluída.**
 
 Próxima fase: Fase 2 — limpeza e normalização do texto.
 
