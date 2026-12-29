@@ -18,7 +18,7 @@
 
 ## Fase 1 — Extração do PDF por página
 
-**Estado:** preparada em 2026-12-22 e validada contra os arquivos de extração e limpeza do projeto base; retomada em 2026-12-25, com o kickoff fechado e a Onda 1.1 encerrada no mesmo dia.
+**Estado:** preparada em 2026-12-22 e validada contra os arquivos de extração e limpeza do projeto base; retomada em 2026-12-25, com o kickoff fechado e a Onda 1.1 encerrada no mesmo dia; Onda 1.2 encerrada em 2026-12-28.
 
 As seis decisões do kickoff, fechadas em 2026-12-25, uma por vez, antes de qualquer código:
 
@@ -45,3 +45,13 @@ As seis decisões do kickoff, fechadas em 2026-12-25, uma por vez, antes de qual
 - **Teste:** verificação de tipos verde; domínio e aplicação sem conhecer a biblioteca de PDF.
 - **Commit conferido no GitHub:** `26b2d76`, só os três arquivos, sem corpus.
 - **Próximo passo:** Onda 1.2, adaptador na infraestrutura, conferindo antes a API da versão instalada da biblioteca.
+
+### Onda 1.2 — Adaptador PDF.js — fechada em 2026-12-28
+
+- **Objetivo:** implementar a extração atrás da porta, com a biblioteca confinada na infraestrutura, recebendo bytes e nome de origem, sem caminho nem nome de capítulo fixo.
+- **Conferência prévia da API:** versão instalada `pdfjs-dist@6.5.438`, entrada `legacy/build/pdf.mjs` com tipos; abertura pelos bytes, páginas pelo número, itens com `str`, recursos locais do pacote e destruição da tarefa. Sem CDN, ao contrário do projeto base.
+- **O que foi feito:** `PdfJsExtractor` em `src/infrastructure/pdf/pdfjs-extractor.ts` implementando a porta: guarda de bytes vazios, cópia dos bytes, recursos locais resolvidos do pacote instalado, páginas na ordem com junção congelada, exceção traduzida para `PdfExtractionError` e fechamento garantido. O arquivo de prova foi mantido por decisão de Demetrio e formalizado como smoke test em `src/testes/extract-smoke-test.ts`, com conferência automática da referência e script `smoke:extract`.
+- **Decisões aplicadas:** as seis do kickoff, em especial porta por bytes, erro único traduzido, capítulo 1 como prova e junção congelada.
+- **Teste:** typecheck verde; smoke contra o capítulo 1 fora do Git com 17 páginas declaradas, 17 extraídas, 54.867 caracteres — idêntico à referência do projeto base — e zero páginas vazias; bytes vazios e conteúdo que não é PDF lançando `PdfExtractionError`.
+- **Commits conferidos no GitHub:** `f19f8ad` (adaptador e smoke tests em `src/testes/`) e `6e30fff` (correção dos scripts para os caminhos em `src/testes/`). Nenhum PDF nem pasta de dados no repositório.
+- **Próximo passo:** Onda 1.3, CLI de extração recebendo o caminho por argumento e imprimindo o relatório.
