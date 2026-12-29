@@ -18,7 +18,7 @@
 
 ## Fase 1 — Extração do PDF por página
 
-**Estado:** preparada em 2026-12-22 e validada contra os arquivos de extração e limpeza do projeto base; retomada em 2026-12-25, com o kickoff fechado e a Onda 1.1 encerrada no mesmo dia; Onda 1.2 encerrada em 2026-12-28.
+**Estado:** preparada em 2026-12-22 e validada contra os arquivos de extração e limpeza do projeto base; retomada em 2026-12-25, com o kickoff fechado e a Onda 1.1 encerrada no mesmo dia; **encerrada em 2026-12-28**, com as Ondas 1.2 e 1.3 fechadas.
 
 As seis decisões do kickoff, fechadas em 2026-12-25, uma por vez, antes de qualquer código:
 
@@ -55,3 +55,16 @@ As seis decisões do kickoff, fechadas em 2026-12-25, uma por vez, antes de qual
 - **Teste:** typecheck verde; smoke contra o capítulo 1 fora do Git com 17 páginas declaradas, 17 extraídas, 54.867 caracteres — idêntico à referência do projeto base — e zero páginas vazias; bytes vazios e conteúdo que não é PDF lançando `PdfExtractionError`.
 - **Commits conferidos no GitHub:** `f19f8ad` (adaptador e smoke tests em `src/testes/`) e `6e30fff` (correção dos scripts para os caminhos em `src/testes/`). Nenhum PDF nem pasta de dados no repositório.
 - **Próximo passo:** Onda 1.3, CLI de extração recebendo o caminho por argumento e imprimindo o relatório.
+
+### Onda 1.3 — CLI de extração — fechada em 2026-12-28
+
+- **Objetivo:** borda de terminal para a extração: caminho por argumento, relatório impresso, nenhum artefato gravado.
+- **O que foi feito:** `src/commands/extract-pdf.ts` com script `extract`: valida um único argumento, lê os bytes do disco, entrega bytes e nome à porta e imprime arquivo, páginas, caracteres derivados e páginas vazias. Erro da aplicação mostra a mensagem do domínio; outro erro mostra só o tipo; falha sai com código 1. O documento vive só em memória, sem arquivo intermediário. README atualizado com estado, seção de extração, scripts, estrutura e roteiro.
+- **Decisões aplicadas:** porta por bytes com disco na borda, arquivo ausente fora da extração e CLI em pasta própria de comandos.
+- **Teste:** typecheck verde; capítulo de referência com 17 páginas, 54.867 caracteres e zero páginas vazias; sem argumento imprime o uso; arquivo ausente falha com código 1 sem vazar caminho.
+- **Commits conferidos no GitHub:** `a3c5fdb`, `65e4fe0` e `6b985da`.
+- **Próximo passo:** Fase 2, limpeza e normalização, com diário próprio.
+
+### Fechamento da Fase 1 — 2026-12-28
+
+Fase encerrada: Ondas 1.1 a 1.3 testadas e commitadas, diário completo e README com o comando de extração. Um PDF vira documento estruturado por página atrás de porta sem biblioteca, com erro próprio, CLI de relatório e prova repetível idêntica à referência do projeto base.
