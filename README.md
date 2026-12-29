@@ -89,6 +89,15 @@ Coloque o PDF fora do Git, na pasta `data/` ignorada, e rode:
 
 ```bash
 npm run extract -- data/capitulo-01.pdf
+```
+
+O comando imprime arquivo, número de páginas, caracteres de texto e páginas vazias. Nada é gravado em disco. Uso errado ou arquivo ausente sai com código 1, sem vazar caminho nem dado sensível.
+
+A prova repetível da extração, contra o capítulo de referência, é:
+
+```bash
+npm run smoke:extract
+```
 
 ## Scripts
 
