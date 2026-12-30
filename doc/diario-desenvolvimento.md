@@ -68,3 +68,25 @@ As seis decisões do kickoff, fechadas em 2026-12-25, uma por vez, antes de qual
 ### Fechamento da Fase 1 — 2026-12-28
 
 Fase encerrada: Ondas 1.1 a 1.3 testadas e commitadas, diário completo e README com o comando de extração. Um PDF vira documento estruturado por página atrás de porta sem biblioteca, com erro próprio, CLI de relatório e prova repetível idêntica à referência do projeto base.
+
+## Fase 2 — Limpeza e normalização do texto por página
+
+**Estado:** kickoff fechado em 2026-12-30, com seis decisões; Onda 2.1 fechada em 2026-12-30. Desenho genérico desde o nascimento: núcleo de limpeza sem nome de autor, livro ou capítulo, e conhecimento de cada documento como perfil declarado em dado.
+
+As seis decisões do kickoff, fechadas em 2026-12-30, uma por vez, antes de qualquer código:
+
+1. Documento limpo é tipo próprio `CleanedDocument`, mesma forma do extraído; o compilador guarda a fronteira entre fases.
+2. Limpeza é função pura documento → documento, sem porta nem adaptador.
+3. Núcleo genérico mais perfil do documento declarado como dado (`CleaningProfile`); capítulo 1 é a primeira instância, não o molde.
+4. Só se remove o que o perfil declara, ancorado no início da página; não casou, não mexe.
+5. Correções herdadas do rascunho, nessa ordem — estrutura, hifenização, normalização — sem inventar correção nova.
+6. Prova só no smoke test repetível, sem comando novo, contra 17 páginas e 52.494 caracteres.
+
+### Onda 2.1 — Contrato e regras puras de limpeza — fechada em 2026-12-30
+
+- **Objetivo:** contrato da limpeza e núcleo genérico como funções puras, antes de qualquer perfil de documento.
+- **O que foi feito:** `CleanedPage` e `CleanedDocument` somente leitura no domínio, lista de páginas também somente leitura; `CleaningProfile` como dado declarado; regras puras `fixHyphenation`, `normalizeSpacing` e `removeDeclaredPatterns` (padrões compilados ancorados no início, na ordem declarada); `cleanDocument` mapeando páginas preservando número e ordem e encadeando as regras na ordem decidida, sem tocar a entrada.
+- **Decisões aplicadas:** as seis do kickoff.
+- **Teste:** typecheck verde; conferência dos quatro arquivos no GitHub, que pegou e corrigiu a lista de páginas sem somente leitura antes do fechamento.
+- **Commits conferidos no GitHub:** `f9de56d` e `1ea8a9d`. Nenhum PDF nem pasta de dados no repositório.
+- **Próximo passo:** Onda 2.2, perfil do capítulo 1 e smoke com relatório antes/depois contra a referência.
