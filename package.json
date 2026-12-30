@@ -10,6 +10,7 @@
     "start": "node dist/index.js",
     "smoke": "tsx src/testes/smoke-test.ts",
     "smoke:extract": "tsx src/testes/extract-smoke-test.ts",
+    "smoke:clean": "tsx src/testes/clean-smoke-test.ts",
     "extract": "tsx src/commands/extract-pdf.ts"
   },
   "keywords": [],
