@@ -71,7 +71,7 @@ Fase encerrada: Ondas 1.1 a 1.3 testadas e commitadas, diário completo e README
 
 ## Fase 2 — Limpeza e normalização do texto por página
 
-**Estado:** kickoff fechado em 2026-12-30, com seis decisões; Onda 2.1 fechada em 2026-12-30. Desenho genérico desde o nascimento: núcleo de limpeza sem nome de autor, livro ou capítulo, e conhecimento de cada documento como perfil declarado em dado.
+**Estado:** kickoff fechado em 2026-12-30, com seis decisões; Ondas 2.1 e 2.2 fechadas em 2026-12-30, com a limpeza batendo exata na referência. Falta o README ganhar estado e smoke da fase para o encerramento formal. Desenho genérico desde o nascimento: núcleo de limpeza sem nome de autor, livro ou capítulo, e conhecimento de cada documento como perfil declarado em dado.
 
 As seis decisões do kickoff, fechadas em 2026-12-30, uma por vez, antes de qualquer código:
 
@@ -90,3 +90,12 @@ As seis decisões do kickoff, fechadas em 2026-12-30, uma por vez, antes de qual
 - **Teste:** typecheck verde; conferência dos quatro arquivos no GitHub, que pegou e corrigiu a lista de páginas sem somente leitura antes do fechamento.
 - **Commits conferidos no GitHub:** `f9de56d` e `1ea8a9d`. Nenhum PDF nem pasta de dados no repositório.
 - **Próximo passo:** Onda 2.2, perfil do capítulo 1 e smoke com relatório antes/depois contra a referência.
+
+### Onda 2.2 — Perfil do capítulo 1 e prova contra a referência — fechada em 2026-12-30
+
+- **Objetivo:** declarar o conhecimento do capítulo 1 como perfil fora do núcleo e provar a limpeza inteira contra a referência do rascunho, sem comando novo.
+- **O que foi feito:** `capitulo01CleaningProfile` em `src/profiles/capitulo-01-cleaning-profile.ts`, com padrões de primeira página e gerais traduzidos do rascunho sem âncora nem flag global — quem ancora é o núcleo; smoke em `src/testes/clean-smoke-test.ts` com relatório antes/depois página a página, amostra da página 1 limpa, hifenização restante e conferência automática; script `smoke:clean`.
+- **Decisões aplicadas:** as seis do kickoff, em especial perfil declarado como dado, remoção só ancorada e prova só no smoke.
+- **Teste:** 54.867 caracteres antes, 52.494 depois — diferença zero para a referência —, 17 páginas, página 1 limpa começando no corpo e 0 hifenizações restantes. A primeira rodada reprovou só na régua copiada do smoke de extração, corrigida antes do fechamento.
+- **Commit conferido no GitHub:** `83f04f4`. Nenhum PDF nem pasta de dados no repositório.
+- **Próximo passo:** README com estado e smoke da fase para o encerramento formal; depois Fase 3, chunking rastreável, com diário próprio.
