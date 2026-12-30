@@ -71,7 +71,7 @@ Fase encerrada: Ondas 1.1 a 1.3 testadas e commitadas, diário completo e README
 
 ## Fase 2 — Limpeza e normalização do texto por página
 
-**Estado:** kickoff fechado em 2026-12-30, com seis decisões; Ondas 2.1 e 2.2 fechadas em 2026-12-30, com a limpeza batendo exata na referência. Falta o README ganhar estado e smoke da fase para o encerramento formal. Desenho genérico desde o nascimento: núcleo de limpeza sem nome de autor, livro ou capítulo, e conhecimento de cada documento como perfil declarado em dado.
+**Estado:** **encerrada em 2026-12-30**, com kickoff de seis decisões, Ondas 2.1 e 2.2 fechadas, limpeza batendo exata na referência e README atualizado. Desenho genérico desde o nascimento: núcleo de limpeza sem nome de autor, livro ou capítulo, e conhecimento de cada documento como perfil declarado em dado.
 
 As seis decisões do kickoff, fechadas em 2026-12-30, uma por vez, antes de qualquer código:
 
@@ -99,3 +99,7 @@ As seis decisões do kickoff, fechadas em 2026-12-30, uma por vez, antes de qual
 - **Teste:** 54.867 caracteres antes, 52.494 depois — diferença zero para a referência —, 17 páginas, página 1 limpa começando no corpo e 0 hifenizações restantes. A primeira rodada reprovou só na régua copiada do smoke de extração, corrigida antes do fechamento.
 - **Commit conferido no GitHub:** `83f04f4`. Nenhum PDF nem pasta de dados no repositório.
 - **Próximo passo:** README com estado e smoke da fase para o encerramento formal; depois Fase 3, chunking rastreável, com diário próprio.
+
+### Fechamento da Fase 2 — 2026-12-30
+
+Fase encerrada: Ondas 2.1 e 2.2 testadas e commitadas, diário completo e README atualizado com estado, seção de limpeza, script `smoke:clean`, estrutura e roteiro (commit `4713155`). O documento extraído vira documento limpo página a página por função pura: núcleo genérico sem nome de autor, conhecimento do documento como perfil declarado, e prova repetível idêntica à referência do rascunho — 17 páginas, 52.494 caracteres, 0 hifenizações restantes.
