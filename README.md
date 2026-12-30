@@ -10,7 +10,9 @@ Fase 0 — preparação do ambiente de desenvolvimento concluída: repositório 
 
 Fase 1 — extração do PDF por página concluída: contrato em camadas, adaptador PDF.js atrás da porta, CLI de extração e smoke test de extração provados contra o capítulo de referência. **Concluída.**
 
-Próxima fase: Fase 2 — limpeza e normalização do texto.
+Fase 2 — limpeza e normalização do texto por página concluída: núcleo genérico de regras puras, perfil do documento declarado como dado e smoke test de limpeza provado contra o capítulo de referência. **Concluída.**
+
+Próxima fase: Fase 3 — chunking rastreável.
 
 ## Pré-requisitos
 
@@ -99,6 +101,16 @@ A prova repetível da extração, contra o capítulo de referência, é:
 npm run smoke:extract
 ```
 
+## Limpeza de texto
+
+A limpeza recebe o documento extraído e devolve um documento limpo com as mesmas páginas numeradas, sem gravar artefato intermediário. Ela separa um núcleo genérico — remoção só do que foi declarado, ancorado no início da página, correção de hifenização e normalização de espaçamento e pontuação — do conhecimento de cada documento, que entra como perfil declarado em dado, fora do núcleo. Documento novo ganha perfil novo sem editar as regras.
+
+Não há comando novo de limpeza: a prova repetível, contra o capítulo de referência, é o smoke test, que imprime o relatório de caracteres antes e depois página a página e confere o resultado automaticamente:
+
+```bash
+npm run smoke:clean
+```
+
 ## Scripts
 
 | Script | O que faz |
@@ -110,13 +122,15 @@ npm run smoke:extract
 | `npm start` | Executa a versão compilada; rode `npm run build` antes |
 | `npm run extract -- <caminho>` | Extrai o PDF e imprime o relatório por página |
 | `npm run smoke:extract` | Prova a extração contra o capítulo de referência |
+| `npm run smoke:clean` | Prova a limpeza contra o capítulo de referência, com relatório antes/depois |
 
 ## Estrutura atual
 
 ```text
 src/
   index.ts                         entrada do projeto
-  domain/                          documento extraído
+  domain/                          documentos extraído e limpo, perfil e regras de limpeza
+  profiles/                        perfis de limpeza declarados por documento
   application/ports/               porta de extração
   commands/extract-pdf.ts          CLI de extração
   infrastructure/
@@ -126,7 +140,7 @@ src/
   shared/
     errors.ts                      erros da aplicação e apresentação segura de erro
     logger.ts                      logger com timestamp e níveis
-  testes/                          smoke tests da fundação e da extração
+  testes/                          smoke tests da fundação, da extração e da limpeza
 docker-compose.yml                 Neo4j local seguro
 ```
 
@@ -139,8 +153,8 @@ docker-compose.yml                 Neo4j local seguro
 
 ## Roteiro
 
-1. Fase 1 — extração do PDF por página.
-2. Fase 2 — limpeza e normalização do texto.
+1. Fase 1 — extração do PDF por página. **Concluída.**
+2. Fase 2 — limpeza e normalização do texto. **Concluída.**
 3. Fase 3 — chunking rastreável.
 4. Fase 4 — embeddings locais.
 5. Fase 5 — persistência documental no Neo4j, com reingestão idempotente.
