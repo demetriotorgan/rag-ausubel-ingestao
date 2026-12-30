@@ -6,6 +6,6 @@ export interface CleanedPage{
 export interface CleanedDocument{
     readonly sourceFileName: string;
     readonly totalPages: number;
-    readonly pages:CleanedPage[];
+    readonly pages: readonly CleanedPage[];
 };
 
