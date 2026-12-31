@@ -124,3 +124,13 @@ As seis decisões do kickoff, fechadas em 2026-12-31, uma por vez:
 - **Teste:** typecheck verde; conferência dos três arquivos no GitHub.
 - **Commit conferido no GitHub:** `e663fb5`. Nenhum PDF nem pasta de dados no repositório.
 - **Próximo passo:** Onda 3.2, perfil do capítulo 1 com títulos declarados.
+
+### Onda 3.2 — Seções pelo perfil — fechada em 2026-12-31
+
+- **Objetivo:** títulos do capítulo 1 como dado declarado e localização das seções preservando páginas, sem nome fixo no núcleo.
+- **O que foi feito:** `capitulo01ChunkingProfile` em `src/profiles/`; `locateSections` pura no domínio com mapa de páginas e busca na ordem do perfil; smoke `smoke:sections` com relatório e conferência automática.
+- **Descoberta:** "RETENÇÃO SIGNIFICATIVA E ESQUECIMENTO", declarado duas vezes no rascunho, nunca casou no texto limpo; os 23 chunks de referência nascem de 20 seções mais subdivisões. Título fantasma removido do perfil, régua corrigida para 20.
+- **Teste:** 20 seções na ordem, páginas coerentes e caracteres idênticos aos do rascunho seção a seção.
+- **Commit conferido no GitHub:** `d592156`. Nenhum PDF nem pasta de dados no repositório.
+- **Próximo passo:** Onda 3.3, geração dos chunks e prova contra os 23.
+
