@@ -103,3 +103,24 @@ As seis decisões do kickoff, fechadas em 2026-12-30, uma por vez, antes de qual
 ### Fechamento da Fase 2 — 2026-12-30
 
 Fase encerrada: Ondas 2.1 e 2.2 testadas e commitadas, diário completo e README atualizado com estado, seção de limpeza, script `smoke:clean`, estrutura e roteiro (commit `4713155`). O documento extraído vira documento limpo página a página por função pura: núcleo genérico sem nome de autor, conhecimento do documento como perfil declarado, e prova repetível idêntica à referência do rascunho — 17 páginas, 52.494 caracteres, 0 hifenizações restantes.
+
+## Fase 3 — Chunking rastreável
+
+**Estado:** kickoff fechado e Onda 3.1 fechada em 2026-12-31. O documento limpo vira lista ordenada de chunks com identidade, seção e páginas de origem, sem embedding nem banco ainda. Preocupação nomeada por Demetrio em 2026-12-30 e virada regra: não retalhar o parágrafo na geração do chunk, para não perder contexto semântico.
+
+As seis decisões do kickoff, fechadas em 2026-12-31, uma por vez:
+
+1. Chunk guarda origem, ordem, seção, páginas e texto, somente leitura; contagens derivadas; capítulo fora do contrato.
+2. Geração é função pura documento limpo + perfil → lista de chunks, sem porta.
+3. Seções pelo perfil declarado, núcleo genérico; detecção automática de título segue exploração.
+4. Fronteira semântica manda — corte por seção, nunca no meio da frase; tamanhos do rascunho (4.500, ~3.000, 800) como rede de segurança.
+5. ID derivado da origem e da ordem; identidade é lugar, não conteúdo.
+6. Prova só no smoke, sem comando novo, contra os 23 chunks de referência.
+
+### Onda 3.1 — Contrato do chunk — fechada em 2026-12-31
+
+- **Objetivo:** contrato do chunk, tipo do perfil e regras puras da rede de segurança.
+- **O que foi feito:** `Chunk` e `ChunkingProfile` somente leitura no domínio; `chunking-rules.ts` com constantes da decisão 4, `splitSectionText` por frases com rabinho juntado, `buildChunkId` da origem e da ordem e `isValidChunkText`.
+- **Teste:** typecheck verde; conferência dos três arquivos no GitHub.
+- **Commit conferido no GitHub:** `e663fb5`. Nenhum PDF nem pasta de dados no repositório.
+- **Próximo passo:** Onda 3.2, perfil do capítulo 1 com títulos declarados.
